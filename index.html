@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap - Student Skill Exchange</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6ff;
+    color: #222;
+}
+
+header {
+    background: #243b80;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    font-size: 27px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    background: transparent;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav button:hover {
+    color: #ffd166;
+}
+
+.page {
+    display: none;
+    min-height: 80vh;
+    padding: 55px 8%;
+    text-align: center;
+    animation: appear 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.home {
+    background: linear-gradient(120deg, #dce7ff, #f4e8ff);
+    padding-top: 120px;
+}
+
+h2 {
+    color: #243b80;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.main-btn {
+    background: #243b80;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 15px 5px;
+}
+
+.main-btn:hover {
+    background: #526dc2;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px #ccd0dc;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 7px 18px #aeb8d5;
+}
+
+.card h3 {
+    color: #243b80;
+    margin: 12px;
+}
+
+.icon {
+    font-size: 40px;
+}
+
+input, select, textarea {
+    width: 90%;
+    max-width: 400px;
+    padding: 13px;
+    margin: 10px;
+    border: 1px solid #aaa;
+    border-radius: 7px;
+}
+
+form {
+    margin-top: 25px;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.back {
+    margin-top: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌟 SkillSwap</h1>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('explore')">Explore Skills</button>
+        <button onclick="showPage('teach')">Teach</button>
+        <button onclick="showPage('learn')">Learn</button>
+        <button onclick="showPage('contact')">Contact</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active home">
+    <h2>Welcome to SkillSwap!</h2>
+    <p>Share Your Knowledge. Discover New Skills.</p>
+    <p>Connect with students and learn something new every day.</p>
+
+    <button class="main-btn" onclick="showPage('explore')">
+        Explore Skills →
+    </button>
+
+    <button class="main-btn" onclick="showPage('teach')">
+        Share Your Skills
+    </button>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+    <h2>About SkillSwap</h2>
+    <p>
+        SkillSwap is a student-based knowledge sharing platform.
+        Students can teach the skills they know and learn new
+        skills from other students. It promotes teamwork,
+        creativity and communication.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🤝 Share</h3>
+            <p>Share your knowledge with others.</p>
+        </div>
+        <div class="card">
+            <h3>📚 Learn</h3>
+            <p>Discover and develop new skills.</p>
+        </div>
+        <div class="card">
+            <h3>🚀 Grow</h3>
+            <p>Improve your personal abilities.</p>
+        </div>
+    </div>
+</section>
+
+<!-- EXPLORE PAGE -->
+<section id="explore" class="page">
+    <h2>Explore Skills</h2>
+    <p>Select a skill to view its details.</p>
+
+    <div class="cards">
+        <div class="card" onclick="openSkill('Web Development')">
+            <div class="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>HTML, CSS, JavaScript</p>
+        </div>
+
+        <div class="card" onclick="openSkill('Graphic Design')">
+            <div class="icon">🎨</div>
+            <h3>Graphic Design</h3>
+            <p>Creative designing</p>
+        </div>
+
+        <div class="card" onclick="openSkill('Communication')">
+            <div class="icon">🎤</div>
+            <h3>Communication</h3>
+            <p>Speaking and presentation</p>
+        </div>
+
+        <div class="card" onclick="openSkill('Photography')">
+            <div class="icon">📸</div>
+            <h3>Photography</h3>
+            <p>Photo and video skills</p>
+        </div>
+
+        <div class="card" onclick="openSkill('Programming')">
+            <div class="icon">⌨️</div>
+            <h3>Programming</h3>
+            <p>C, Python and Java</p>
+        </div>
+
+        <div class="card" onclick="openSkill('Music')">
+            <div class="icon">🎵</div>
+            <h3>Music</h3>
+            <p>Music and instruments</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILL DETAILS PAGE -->
+<section id="details" class="page">
+    <h2 id="skillTitle">Skill Details</h2>
+    <p id="skillDescription"></p>
+
+    <button class="main-btn" onclick="showPage('learn')">
+        I Want to Learn
+    </button>
+
+    <button class="main-btn" onclick="showPage('teach')">
+        I Can Teach
+    </button>
+
+    <br>
+    <button class="main-btn back"
+        onclick="showPage('explore')">
+        ← Back to Skills
+    </button>
+</section>
+
+<!-- TEACH PAGE -->
+<section id="teach" class="page">
+    <h2>Share Your Skills</h2>
+    <p>Register the skill you can teach to other students.</p>
+
+    <form onsubmit="submitForm(event,'teach')">
+        <input id="teacherName" placeholder="Your Name" required>
+        <br>
+        <select id="teacherSkill" required>
+            <option value="">Select Your Skill</option>
+            <option>Web Development</option>
+            <option>Graphic Design</option>
+            <option>Communication</option>
+            <option>Photography</option>
+            <option>Programming</option>
+            <option>Music</option>
+        </select>
+        <br>
+        <textarea id="teacherInfo"
+        placeholder="Describe your skill" required></textarea>
+        <br>
+        <button class="main-btn">Submit Skill</button>
+    </form>
+    <p id="teachMessage"></p>
+</section>
+
+<!-- LEARN PAGE -->
+<section id="learn" class="page">
+    <h2>Learn New Skills</h2>
+    <p>Choose what you want to learn.</p>
+
+    <form onsubmit="submitForm(event,'learn')">
+        <input id="learnerName" placeholder="Your Name" required>
+        <br>
+        <select id="learnerSkill" required>
+            <option value="">Choose a Skill</option>
+            <option>Web Development</option>
+            <option>Graphic Design</option>
+            <option>Communication</option>
+            <option>Photography</option>
+            <option>Programming</option>
+            <option>Music</option>
+        </select>
+        <br>
+        <button class="main-btn">Find Learning Interest</button>
+    </form>
+    <p id="learnMessage"></p>
+</section>
+
+<!-- CONTACT PAGE -->
+<section id="contact" class="page">
+    <h2>Contact Us</h2>
+    <p>Have questions? We are happy to help!</p>
+    <br>
+    <p>📧 Email: skillswap@gmail.com</p>
+    <p>🌐 Website: SkillSwap Student Community</p>
+    <p>📚 Learn Together, Grow Together!</p>
+</section>
+
+<footer>
+    <p>© 2026 SkillSwap | Student Skill Exchange Platform</p>
+</footer>
+
+<script>
+
+// Navigation between pages
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById(pageId).classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+
+// Open selected skill
+function openSkill(skill) {
+    document.getElementById('skillTitle').textContent = skill;
+
+    let descriptions = {
+        'Web Development':
+        'Learn to create websites using HTML, CSS and JavaScript.',
+
+        'Graphic Design':
+        'Learn to create posters, logos and creative designs.',
+
+        'Communication':
+        'Improve public speaking, teamwork and presentation skills.',
+
+        'Photography':
+        'Learn photography techniques and creative editing.',
+
+        'Programming':
+        'Develop coding knowledge using programming languages.',
+
+        'Music':
+        'Explore music, rhythm and musical instruments.'
+    };
+
+    document.getElementById('skillDescription').textContent =
+        descriptions[skill];
+
+    showPage('details');
+}
+
+// Form submission
+function submitForm(event, type) {
+    event.preventDefault();
+
+    if(type === 'teach') {
+        let name = document.getElementById('teacherName').value;
+        let skill = document.getElementById('teacherSkill').value;
+
+        document.getElementById('teachMessage').textContent =
+            'Thank you ' + name +
+            '! Your teaching skill ' + skill +
+            ' has been registered successfully.';
+        
+        event.target.reset();
+    }
+
+    if(type === 'learn') {
+        let name = document.getElementById('learnerName').value;
+        let skill = document.getElementById('learnerSkill').value;
+
+        document.getElementById('learnMessage').textContent =
+            'Hello ' + name +
+            '! Your interest in learning ' + skill +
+            ' has been submitted successfully.';
+
+        event.target.reset();
+    }
+}
+
+</script>
+
+</body>
+</html>
